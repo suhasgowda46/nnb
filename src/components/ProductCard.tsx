@@ -6,16 +6,18 @@ import { motion } from "framer-motion"
 import { Heart, Star, ShoppingCart } from "lucide-react"
 
 interface Product {
-  id: number
+  id: string
   slug: string
   name: string
   image: string
   price: number
+  discountPrice?: number
   originalPrice?: number
   discount?: number
   rating: number
   weightOptions: string[]
   category: string
+  inStock?: boolean
 }
 
 interface ProductCardProps {
@@ -81,9 +83,9 @@ export default function ProductCard({ product }: ProductCardProps) {
           </div>
 
           <div className="flex items-center gap-2 mb-3">
-            <span className="font-heading font-bold text-lg text-[#2E7D32]">₹{product.price}</span>
-            {product.originalPrice && (
-              <span className="text-sm text-gray-400 line-through">₹{product.originalPrice}</span>
+            <span className="font-heading font-bold text-lg text-[#2E7D32]">₹{product.discountPrice || product.price}</span>
+            {product.discount && (
+              <span className="text-sm text-gray-400 line-through">₹{product.price}</span>
             )}
           </div>
 

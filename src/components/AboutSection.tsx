@@ -18,7 +18,7 @@ export default function AboutSection() {
             initial={{ opacity: 0, x: -40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.7, ease: 'easeOut' }}
+            transition={{ duration: 0.7, ease: 'easeOut' as const }}
           >
             <h2 className="text-4xl md:text-5xl font-heading font-bold text-dark mb-6">
               About NNB Products

@@ -3,7 +3,7 @@
 import { useState, useMemo } from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { Search, SlidersHorizontal, ChevronDown } from 'lucide-react'
+import { Search, SlidersHorizontal, ChevronDown, Star } from 'lucide-react'
 
 const allProducts = [
   { id: '1', name: 'Pure Cow Ghee', slug: 'pure-cow-ghee', category: 'Ghee', price: 899, discountPrice: 699, discount: 22, image: '🧈', rating: 4.8, reviews: 124, weightOptions: ['500ml', '1L'], isFeatured: true, isBestSeller: true, inStock: true },

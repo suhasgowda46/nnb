@@ -56,7 +56,7 @@ export default function Hero() {
           className="text-5xl md:text-7xl font-heading font-black tracking-tight leading-tight"
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: 'easeOut' }}
+          transition={{ duration: 0.8, ease: 'easeOut' as const }}
         >
           <span className="text-[#2E7D32]">NNB PRODUCTS</span>
           <br />
@@ -69,7 +69,7 @@ export default function Hero() {
           className="mt-6 text-lg md:text-xl text-gray-600 max-w-2xl mx-auto"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
+          transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' as const }}
         >
           Farm-fresh dairy products delivered to your doorstep with guaranteed quality.
         </motion.p>
@@ -78,7 +78,7 @@ export default function Hero() {
           className="mt-10 flex flex-col sm:flex-row gap-4 justify-center"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4, ease: 'easeOut' }}
+          transition={{ duration: 0.8, delay: 0.4, ease: 'easeOut' as const }}
         >
           <Link
             href="/shop"
