@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - NNB Products</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .admin-tab-content { display: none; }
+    .admin-tab-content.active { display: block; }
+  </style>
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="logo-area">
+        <div class="logo-icon">NNB</div>
+        <div class="logo-text">
+          <p class="title">NNB Admin</p>
+          <p class="sub">Dashboard</p>
+        </div>
+      </div>
+      <nav>
+        <button class="admin-nav-btn active" data-tab="dashboard">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+          Dashboard
+        </button>
+        <button class="admin-nav-btn" data-tab="products">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 9.4 7.55 4.24"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          Products
+        </button>
+        <button class="admin-nav-btn" data-tab="orders">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+          Orders
+        </button>
+        <button class="admin-nav-btn" data-tab="customers">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Customers
+        </button>
+      </nav>
+      <div class="mt-8 pt-6 border-t border-gray-100">
+        <a href="index.html" class="admin-nav-btn" style="color:#ef4444">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+          Sign Out
+        </a>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <div class="admin-mobile-nav">
+        <div class="nav-scroll" id="admin-mobile-nav"></div>
+      </div>
+
+      <div class="admin-content">
+        <div class="admin-tab-content active" id="admin-dashboard">
+          <div class="stat-cards" id="stat-cards"></div>
+          <div class="chart-grid">
+            <div class="chart-box">
+              <h3 class="text-lg font-bold text-gray-900 mb-5">Recent Orders</h3>
+              <div class="table-wrap" id="admin-recent-orders"></div>
+            </div>
+            <div class="chart-box">
+              <h3 class="text-lg font-bold text-gray-900 mb-5">Revenue Overview</h3>
+              <div class="flex items-end justify-between gap-2" id="revenue-chart" style="height:12rem"></div>
+              <div class="flex justify-between mt-3 text-xs text-gray-400">
+                <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span>
+                <span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-tab-content" id="admin-products">
+          <div class="flex items-center justify-between mb-6">
+            <h2 class="text-xl font-bold text-gray-900">Products</h2>
+            <button class="btn-orange" style="padding:0.625rem 1.25rem;border-radius:0.75rem;font-size:0.875rem;box-shadow:0 4px 6px -1px rgba(249,115,22,0.2)">+ Add Product</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead>
+              <tbody id="admin-products-table"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="admin-tab-content" id="admin-orders">
+          <h2 class="text-xl font-bold text-gray-900 mb-6">All Orders</h2>
+          <div id="admin-orders-list"></div>
+        </div>
+
+        <div class="admin-tab-content" id="admin-customers">
+          <div class="flex items-center justify-center" style="height:16rem">
+            <div class="text-center text-gray-400">
+              <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 0.75rem"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <p class="font-medium">Customers section coming soon</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+  <script>
+    function initAdmin() {
+      // Tab switching
+      document.querySelectorAll('.admin-nav-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+          document.querySelectorAll('.admin-nav-btn').forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+          document.querySelectorAll('.admin-tab-content').forEach(c => c.classList.remove('active'));
+          const target = document.getElementById('admin-' + this.dataset.tab);
+          if (target) target.classList.add('active');
+        });
+      });
+
+      // Mobile nav
+      const mobileNav = document.getElementById('admin-mobile-nav');
+      const tabs = ['dashboard', 'products', 'orders'];
+      mobileNav.innerHTML = tabs.map(t => `
+        <button class="admin-nav-btn${t === 'dashboard' ? ' active' : ''}" data-tab="${t}" style="padding:0.5rem 1rem;width:auto">
+          ${t.charAt(0).toUpperCase() + t.slice(1)}
+        </button>
+      `).join('');
+
+      // Stats cards
+      const stats = [
+        { value: '12,45,000', label: 'Total Revenue', color: 'green' },
+        { value: '1,234', label: 'Total Orders', color: 'blue' },
+        { value: '50', label: 'Total Products', color: 'orange' },
+        { value: '5,678', label: 'Total Customers', color: 'purple' },
+      ];
+      const statContainer = document.getElementById('stat-cards');
+      statContainer.innerHTML = stats.map(s => `
+        <div class="stat-card">
+          <div class="bar ${s.color}"></div>
+          <div>
+            <p class="text-2xl font-bold text-gray-900">${s.value}</p>
+            <p class="text-sm text-gray-400">${s.label}</p>
+          </div>
+        </div>
+      `).join('');
+
+      // Revenue chart
+      const chartData = [65, 45, 80, 55, 90, 70, 85, 60, 75, 95, 50, 88];
+      const chart = document.getElementById('revenue-chart');
+      chart.innerHTML = chartData.map(h => `
+        <div class="flex-1 bg-gradient-to-t from-orange-400 to-orange-300 rounded-t-lg" style="height:${h}%"></div>
+      `).join('');
+
+      // Products table
+      const prodTable = document.getElementById('admin-products-table');
+      prodTable.innerHTML = products.map(p => `
+        <tr>
+          <td><div class="flex items-center gap-3"><span style="font-size:1.5rem">${p.image}</span><span class="font-medium text-gray-900">${p.name}</span></div></td>
+          <td class="text-gray-600">${p.category}</td>
+          <td class="font-semibold text-gray-900">${formatPrice(p.discountPrice || p.price)}</td>
+          <td><span class="status-badge status-delivered">In Stock</span></td>
+          <td><div class="flex gap-2"><button class="text-sm text-orange-500 font-medium" style="background:none;border:none;cursor:pointer">Edit</button><button class="text-sm text-red-400 font-medium" style="background:none;border:none;cursor:pointer">Delete</button></div></td>
+        </tr>
+      `).join('');
+
+      // Orders
+      const adminOrders = JSON.parse(localStorage.getItem('nnb_orders') || '[]');
+      const ordersContainer = document.getElementById('admin-orders-list');
+      const recentContainer = document.getElementById('admin-recent-orders');
+
+      if (adminOrders.length === 0) {
+        ordersContainer.innerHTML = '<p class="text-gray-500 text-center py-8">No orders placed yet.</p>';
+        recentContainer.innerHTML = '<p class="text-gray-500 text-center py-8">No recent orders.</p>';
+      } else {
+        const ordersHTML = `
+          <table>
+            <thead><tr><th>Order ID</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th></tr></thead>
+            <tbody>
+              ${adminOrders.slice(0, 5).map(o => `
+                <tr>
+                  <td class="font-medium text-gray-900">${o.id}</td>
+                  <td class="text-gray-600">${o.date}</td>
+                  <td class="text-gray-600">${o.items?.map?.(i => i.name)?.join(', ') || 'N/A'}</td>
+                  <td class="font-semibold text-gray-900">₹${o.total}</td>
+                  <td><span class="status-badge status-delivered">${o.status || 'Confirmed'}</span></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        `;
+        recentContainer.innerHTML = ordersHTML;
+
+        const allOrdersHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Order ID</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th></tr></thead>
+              <tbody>
+                ${adminOrders.map(o => `
+                  <tr>
+                    <td class="font-medium text-gray-900">${o.id}</td>
+                    <td class="text-gray-600">${o.date}</td>
+                    <td class="text-gray-600">${o.items?.map?.(i => i.name)?.join(', ') || 'N/A'}</td>
+                    <td class="font-semibold text-gray-900">₹${o.total}</td>
+                    <td><span class="status-badge status-delivered">${o.status || 'Confirmed'}</span></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+        ordersContainer.innerHTML = allOrdersHTML;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initAdmin);
+  </script>
+</body>
+</html>

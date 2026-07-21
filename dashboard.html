@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Account - NNB Products</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .dash-tab-content { display: none; }
+    .dash-tab-content.active { display: block; }
+  </style>
+</head>
+<body>
+  <div id="navbar-placeholder"></div>
+
+  <main class="dashboard-page">
+    <div class="container py-10">
+      <div class="flex items-center justify-between mb-8">
+        <div>
+          <h1 class="text-3xl font-bold text-gray-900">My Account</h1>
+          <p class="text-gray-500 mt-1">Welcome back, John!</p>
+        </div>
+        <button class="flex items-center gap-2 text-gray-500 hover:text-red-500 transition-colors font-medium" style="background:none;border:none;cursor:pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+          <span class="hidden sm:inline">Sign Out</span>
+        </button>
+      </div>
+
+      <div class="dashboard-grid">
+        <div>
+          <div class="dashboard-tabs" id="dash-tabs">
+            <button class="dashboard-tab active" data-tab="profile">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              Profile
+            </button>
+            <button class="dashboard-tab" data-tab="orders">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 9.4 7.55 4.24"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" x2="12" y1="22.08" y2="12"/></svg>
+              Orders
+            </button>
+            <button class="dashboard-tab" data-tab="wishlist">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              Wishlist
+            </button>
+            <button class="dashboard-tab" data-tab="addresses">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              Addresses
+            </button>
+          </div>
+        </div>
+
+        <div class="dashboard-content">
+          <div class="dash-tab-content active" id="tab-profile">
+            <div class="flex items-center justify-between mb-6">
+              <h2 class="text-xl font-bold text-gray-900">Profile Information</h2>
+              <button class="text-sm font-medium text-orange-500 hover:text-orange-600 transition-colors" style="background:none;border:none;cursor:pointer">Edit</button>
+            </div>
+            <div class="flex items-center gap-5 mb-8">
+              <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center text-white text-2xl font-bold">JD</div>
+              <div>
+                <h3 class="text-lg font-bold text-gray-900">John Doe</h3>
+                <p class="text-gray-500">Premium Member</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div><label class="text-sm text-gray-400">Full Name</label><p class="font-semibold text-gray-900">John Doe</p></div>
+              <div><label class="text-sm text-gray-400">Email</label><p class="font-semibold text-gray-900">john@example.com</p></div>
+              <div><label class="text-sm text-gray-400">Phone</label><p class="font-semibold text-gray-900">+91 9876543210</p></div>
+              <div><label class="text-sm text-gray-400">Member Since</label><p class="font-semibold text-gray-900 flex items-center gap-2">January 2025</p></div>
+            </div>
+          </div>
+
+          <div class="dash-tab-content" id="tab-orders">
+            <h2 class="text-xl font-bold text-gray-900 mb-6">Order History</h2>
+            <div id="orders-list" class="space-y-3"></div>
+          </div>
+
+          <div class="dash-tab-content" id="tab-wishlist">
+            <h2 class="text-xl font-bold text-gray-900 mb-6">My Wishlist</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4" id="wishlist-grid"></div>
+          </div>
+
+          <div class="dash-tab-content" id="tab-addresses">
+            <div class="flex items-center justify-between mb-6">
+              <h2 class="text-xl font-bold text-gray-900">Saved Addresses</h2>
+              <button class="text-sm font-medium text-orange-500 hover:text-orange-600 transition-colors" style="background:none;border:none;cursor:pointer">+ Add New</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="border border-gray-100 rounded-xl p-5">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-orange-500 bg-orange-50 px-2 py-1 rounded-lg">Home</span>
+                  <div class="flex gap-2"><button class="text-sm text-gray-400 hover:text-orange-500 transition-colors" style="background:none;border:none;cursor:pointer">Edit</button><button class="text-sm text-gray-400 hover:text-red-500 transition-colors" style="background:none;border:none;cursor:pointer">Delete</button></div>
+                </div>
+                <p class="text-gray-900 font-medium">123 Dairy Lane, Andheri East</p>
+                <p class="text-gray-500 text-sm">Mumbai — 400093</p>
+              </div>
+              <div class="border border-gray-100 rounded-xl p-5">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-orange-500 bg-orange-50 px-2 py-1 rounded-lg">Work</span>
+                  <div class="flex gap-2"><button class="text-sm text-gray-400 hover:text-orange-500 transition-colors" style="background:none;border:none;cursor:pointer">Edit</button><button class="text-sm text-gray-400 hover:text-red-500 transition-colors" style="background:none;border:none;cursor:pointer">Delete</button></div>
+                </div>
+                <p class="text-gray-900 font-medium">456 Business Park, BKC</p>
+                <p class="text-gray-500 text-sm">Mumbai — 400051</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="assets/js/app.js"></script>
+  <script>
+    function initDashboard() {
+      // Tab switching
+      const tabs = document.querySelectorAll('.dashboard-tab');
+      const contents = {
+        profile: document.getElementById('tab-profile'),
+        orders: document.getElementById('tab-orders'),
+        wishlist: document.getElementById('tab-wishlist'),
+        addresses: document.getElementById('tab-addresses'),
+      };
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+          tabs.forEach(t => t.classList.remove('active'));
+          this.classList.add('active');
+          Object.values(contents).forEach(c => c?.classList.remove('active'));
+          const target = contents[this.dataset.tab];
+          if (target) target.classList.add('active');
+        });
+      });
+
+      // Orders
+      const orders = JSON.parse(localStorage.getItem('nnb_orders') || '[]');
+      const ordersList = document.getElementById('orders-list');
+      if (orders.length === 0) {
+        ordersList.innerHTML = '<p class="text-gray-500 text-center py-8">No orders yet. <a href="shop.html" class="text-green-600 font-medium">Start shopping!</a></p>';
+      } else {
+        ordersList.innerHTML = orders.map(o => `
+          <div class="bg-gray-50 rounded-xl p-4 flex items-center justify-between">
+            <div>
+              <p class="font-medium text-gray-900">${o.id}</p>
+              <p class="text-sm text-gray-500">${o.date} — ${o.items?.map?.(i => i.name)?.join(', ') || 'N/A'}</p>
+            </div>
+            <div class="text-right">
+              <p class="font-semibold text-gray-900">₹${o.total}</p>
+              <span class="status-badge status-delivered">${o.status || 'Confirmed'}</span>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Wishlist
+      const wishlist = getWishlist();
+      const wishGrid = document.getElementById('wishlist-grid');
+      if (wishlist.length === 0) {
+        wishGrid.innerHTML = '<p class="text-gray-500 text-center py-8 col-span-4">Your wishlist is empty.</p>';
+      } else {
+        wishGrid.innerHTML = '';
+        wishlist.forEach(id => {
+          const p = products.find(pr => pr.id === id);
+          if (!p) return;
+          const div = document.createElement('div');
+          div.innerHTML = `
+            <div class="bg-gray-50 rounded-xl p-4 text-center">
+              <div class="text-4xl mb-3">${p.image}</div>
+              <h3 class="font-semibold text-gray-900">${p.name}</h3>
+              <p class="text-orange-500 font-bold mt-1">${formatPrice(p.discountPrice || p.price)}</p>
+              <a href="product.html?slug=${p.slug}" class="mt-3 block w-full bg-white border border-gray-200 text-gray-700 py-2 rounded-lg text-sm font-medium hover:border-orange-500 hover:text-orange-500 transition-all">View Product</a>
+            </div>
+          `;
+          wishGrid.appendChild(div.firstElementChild);
+        });
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initDashboard);
+  </script>
+</body>
+</html>

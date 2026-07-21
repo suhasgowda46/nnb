@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart - NNB Products</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div id="navbar-placeholder"></div>
+
+  <main class="cart-page">
+    <div class="container py-10">
+      <div class="cart-header">
+        <h1>Shopping Cart</h1>
+        <span class="count" id="cart-count">0 items</span>
+      </div>
+
+      <div id="empty-cart" style="display:none">
+        <div class="empty-state">
+          <div class="icon-circle">
+            <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+          </div>
+          <h1 class="text-3xl font-bold text-gray-900 mb-3">Your Cart is Empty</h1>
+          <p class="text-gray-500 mb-8 max-w-md">Looks like you haven't added any dairy products yet. Browse our fresh selection!</p>
+          <a href="shop.html" class="btn-orange" style="padding:1rem 2rem;border-radius:1rem;display:inline-flex;align-items:center;gap:0.5rem;box-shadow:0 4px 6px -1px rgba(249,115,22,0.2)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+            Shop Now
+          </a>
+        </div>
+      </div>
+
+      <div id="cart-content" style="display:none">
+        <div class="cart-grid">
+          <div class="space-y-4" id="cart-items"></div>
+
+          <div>
+            <div class="order-summary sticky" style="top:6rem">
+              <h2 class="text-xl font-bold text-gray-900 mb-6">Order Summary</h2>
+              <div class="space-y-4">
+                <div class="flex justify-between text-gray-600">
+                  <span>Subtotal</span>
+                  <span class="font-semibold" id="subtotal">₹0</span>
+                </div>
+                <div class="flex justify-between text-gray-600">
+                  <span>Shipping</span>
+                  <span class="font-semibold text-green-500">Free</span>
+                </div>
+                <div class="border-t border-gray-100 pt-4 flex justify-between text-lg">
+                  <span class="font-bold text-gray-900">Total</span>
+                  <span class="font-bold text-gray-900" id="total">₹0</span>
+                </div>
+              </div>
+              <a href="checkout.html" class="btn-orange" style="margin-top:1.5rem;width:100%;padding:1rem;border-radius:1rem;display:flex;align-items:center;justify-content:center;gap:0.5rem;box-shadow:0 4px 6px -1px rgba(249,115,22,0.2)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+                Proceed to Checkout
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="continue-shopping">
+          <a href="shop.html">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            Continue Shopping
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="assets/js/app.js"></script>
+  <script>
+    function renderCart() {
+      const cart = getCart();
+      const empty = document.getElementById('empty-cart');
+      const content = document.getElementById('cart-content');
+      const count = document.getElementById('cart-count');
+
+      if (cart.length === 0) {
+        empty.style.display = 'block';
+        content.style.display = 'none';
+        count.textContent = '0 items';
+        return;
+      }
+
+      empty.style.display = 'none';
+      content.style.display = 'block';
+      count.textContent = cart.reduce((s, i) => s + i.quantity, 0) + ' items';
+
+      const container = document.getElementById('cart-items');
+      container.innerHTML = '';
+
+      let subtotal = 0;
+
+      cart.forEach((item, index) => {
+        const prod = products.find(p => p.id === item.id);
+        if (!prod) return;
+        const lineTotal = (prod.discountPrice || prod.price) * item.quantity;
+        subtotal += lineTotal;
+
+        const div = document.createElement('div');
+        div.className = 'cart-item';
+        div.style.animationDelay = (index * 0.05) + 's';
+        div.innerHTML = `
+          <div class="item-img">${prod.image}</div>
+          <div class="item-details">
+            <a href="product.html?slug=${prod.slug}" class="name">${prod.name}</a>
+            <p class="weight">${item.weight}</p>
+            <p class="price">${formatPrice(prod.discountPrice || prod.price)}</p>
+          </div>
+          <div class="item-controls">
+            <div class="qty-group">
+              <button onclick="updateQty('${item.id}','${item.weight}',-1)"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></button>
+              <span class="qty">${item.quantity}</span>
+              <button onclick="updateQty('${item.id}','${item.weight}',1)"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button>
+            </div>
+            <div class="item-total">
+              <p class="total-price">${formatPrice(lineTotal)}</p>
+            </div>
+            <button class="remove-btn" onclick="removeItem('${item.id}','${item.weight}')">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+            </button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+
+      document.getElementById('subtotal').textContent = formatPrice(subtotal);
+      document.getElementById('total').textContent = formatPrice(subtotal);
+    }
+
+    function updateQty(id, weight, delta) {
+      updateCartQuantity(id, weight, delta);
+      renderCart();
+    }
+
+    function removeItem(id, weight) {
+      removeFromCart(id, weight);
+      renderCart();
+    }
+
+    document.addEventListener('DOMContentLoaded', renderCart);
+  </script>
+</body>
+</html>

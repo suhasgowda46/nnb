@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product - NNB Products</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div id="navbar-placeholder"></div>
+
+  <main>
+    <div class="container py-6" id="product-main">
+      <div class="breadcrumb" id="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <a href="shop.html">Shop</a>
+        <span>/</span>
+        <span class="current" id="bc-name">Product</span>
+      </div>
+
+      <div id="not-found" style="display:none">
+        <div class="min-h-screen bg-gray-50 flex items-center justify-center" style="min-height:60vh">
+          <div class="text-center">
+            <p class="text-7xl mb-6">😕</p>
+            <h1 class="text-3xl font-bold text-gray-900 mb-3">Product not found</h1>
+            <p class="text-gray-500 mb-6">The product you are looking for does not exist or has been removed.</p>
+            <a href="shop.html" class="inline-flex items-center gap-2 text-green-600 font-medium hover:text-green-700">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              Back to Shop
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div id="product-content" style="display:none">
+        <div class="product-detail-grid">
+          <div class="product-image-section reveal-left">
+            <span class="main-emoji" id="p-image">🧈</span>
+            <button class="share-btn" onclick="showToast('Link copied!')">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg>
+            </button>
+            <div class="discount-badge" id="p-discount-badge" style="display:none"></div>
+          </div>
+
+          <div class="reveal-right">
+            <div class="category-badge" id="p-category">Ghee</div>
+            <h1 class="product-title" id="p-name">Product Name</h1>
+            <div class="stars" id="p-stars"></div>
+            <p class="text-gray-500 mt-1 text-sm" id="p-reviews">124 reviews</p>
+
+            <div class="price-row">
+              <span class="current" id="p-price">₹699</span>
+              <span class="original" id="p-original" style="display:none">₹899</span>
+              <span class="save-badge" id="p-save" style="display:none">Save ₹200</span>
+            </div>
+
+            <p class="product-desc" id="p-desc">Product description here.</p>
+
+            <div class="product-options">
+              <label>Weight</label>
+              <div class="weight-options" id="weight-options"></div>
+            </div>
+
+            <div class="product-options">
+              <label>Quantity</label>
+              <div class="qty-selector">
+                <button onclick="changeQty(-1)"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></button>
+                <span class="qty-value" id="p-qty">1</span>
+                <button onclick="changeQty(1)"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button>
+              </div>
+            </div>
+
+            <div class="product-actions">
+              <button class="btn-cart" onclick="handleAddToCart()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                Add to Cart
+              </button>
+              <button class="btn-wishlist" onclick="handleWishlist()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                <span id="wishlist-text">Add to Wishlist</span>
+              </button>
+            </div>
+
+            <div class="service-grid">
+              <div class="service-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1"/><polygon points="6 9 12 13 18 9 12 5 6 9"/></svg>
+                <p class="s-title">Free Delivery</p>
+                <p class="s-desc">On orders above ₹499</p>
+              </div>
+              <div class="service-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4v10"/><path d="M23 4v10"/><path d="M4 4h16"/><path d="M4 4v4"/><path d="M4 14h16v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M20 10V4"/></svg>
+                <p class="s-title">7-Day Return</p>
+                <p class="s-desc">Easy return policy</p>
+              </div>
+              <div class="service-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <p class="s-title">Secure Payment</p>
+                <p class="s-desc">100% secure checkout</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="related-products">
+          <h2>Related Products</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="related-grid"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="assets/js/app.js"></script>
+  <script>
+    let currentProduct = null;
+    let currentQty = 1;
+    let currentWeight = '';
+
+    function getProductBySlug(slug) {
+      return products.find(p => p.slug === slug) || null;
+    }
+
+    function renderProduct() {
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get('slug');
+      currentProduct = getProductBySlug(slug);
+
+      if (!currentProduct) {
+        document.getElementById('not-found').style.display = 'block';
+        document.getElementById('product-content').style.display = 'none';
+        return;
+      }
+
+      document.getElementById('product-content').style.display = 'block';
+      document.getElementById('not-found').style.display = 'none';
+
+      const p = currentProduct;
+      currentWeight = p.weightOptions[0];
+      currentQty = 1;
+
+      document.getElementById('bc-name').textContent = p.name;
+      document.getElementById('p-image').textContent = p.image;
+      document.getElementById('p-category').textContent = p.category;
+      document.getElementById('p-name').textContent = p.name;
+      document.getElementById('p-stars').innerHTML = starRating(p.rating) + '<span class="text-sm text-gray-500 ml-2">(' + p.rating + ')</span>';
+      document.getElementById('p-reviews').textContent = p.reviews + ' reviews';
+
+      const discounted = p.discountPrice && p.discountPrice < p.price;
+      if (discounted) {
+        document.getElementById('p-price').textContent = formatPrice(p.discountPrice);
+        document.getElementById('p-original').style.display = 'inline';
+        document.getElementById('p-original').textContent = formatPrice(p.price);
+        document.getElementById('p-save').style.display = 'inline-block';
+        document.getElementById('p-save').textContent = 'Save ₹' + (p.price - p.discountPrice);
+      } else {
+        document.getElementById('p-price').textContent = formatPrice(p.price);
+        document.getElementById('p-original').style.display = 'none';
+        document.getElementById('p-save').style.display = 'none';
+      }
+
+      const desc = "Our " + p.name.toLowerCase() + " is made from the freshest milk sourced from local farms. Packed with natural goodness and rich flavor, it is the perfect addition to your daily diet.";
+      document.getElementById('p-desc').textContent = desc;
+
+      const weightContainer = document.getElementById('weight-options');
+      weightContainer.innerHTML = '';
+      p.weightOptions.forEach(w => {
+        const btn = document.createElement('button');
+        btn.className = 'weight-btn' + (w === currentWeight ? ' active' : '');
+        btn.textContent = w;
+        btn.onclick = function() {
+          currentWeight = w;
+          weightContainer.querySelectorAll('.weight-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+        };
+        weightContainer.appendChild(btn);
+      });
+
+      document.getElementById('p-qty').textContent = currentQty;
+
+      // Discount badge
+      const badge = document.getElementById('p-discount-badge');
+      if (p.discount) {
+        badge.style.display = 'block';
+        badge.className = 'absolute top-4 left-4 bg-red-500 text-white text-sm font-bold px-3 py-1.5 rounded-full';
+        badge.textContent = '-' + p.discount + '%';
+        badge.style.cssText = 'position:absolute;top:1rem;left:1rem;background:#ef4444;color:#fff;font-size:0.875rem;font-weight:700;padding:0.375rem 0.75rem;border-radius:9999px';
+      } else {
+        badge.style.display = 'none';
+      }
+
+      // Wishlist button state
+      updateWishlistBtn();
+
+      // Related products
+      const related = products
+        .filter(r => r.slug !== p.slug)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 4);
+
+      const relatedGrid = document.getElementById('related-grid');
+      relatedGrid.innerHTML = '';
+      related.forEach(r => {
+        const div = document.createElement('div');
+        div.innerHTML = `
+          <a href="product.html?slug=${r.slug}" class="product-card">
+            <div class="product-card-image" style="padding:1.5rem">
+              <span class="emoji" style="font-size:2.25rem">${r.image}</span>
+            </div>
+            <div class="product-card-body" style="padding:1rem">
+              <h3 style="font-size:0.875rem">${r.name}</h3>
+              <div class="product-price-area">
+                <span class="current">${formatPrice(r.discountPrice || r.price)}</span>
+                ${(r.discountPrice && r.discountPrice < r.price) ? `<span class="original">${formatPrice(r.price)}</span>` : ''}
+              </div>
+            </div>
+          </a>
+        `;
+        relatedGrid.appendChild(div.firstElementChild);
+      });
+    }
+
+    function changeQty(delta) {
+      currentQty = Math.max(1, currentQty + delta);
+      document.getElementById('p-qty').textContent = currentQty;
+    }
+
+    function handleAddToCart() {
+      if (currentProduct) {
+        addToCart(currentProduct.id, currentQty, currentWeight);
+      }
+    }
+
+    function handleWishlist() {
+      if (currentProduct) {
+        const now = toggleWishlist(currentProduct.id);
+        updateWishlistBtn(now);
+      }
+    }
+
+    function updateWishlistBtn(w) {
+      const val = w !== undefined ? w : isWishlisted(currentProduct?.id);
+      document.getElementById('wishlist-text').textContent = val ? 'Remove from Wishlist' : 'Add to Wishlist';
+    }
+
+    document.addEventListener('DOMContentLoaded', renderProduct);
+  </script>
+</body>
+</html>

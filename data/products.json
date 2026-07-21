@@ -1,0 +1,29 @@
+{
+  "products": [
+    { "id": "1", "name": "Pure Cow Ghee", "slug": "pure-cow-ghee", "category": "Ghee", "price": 899, "discountPrice": 699, "discount": 22, "image": "🧈", "rating": 4.8, "reviews": 124, "weightOptions": ["500ml", "1L"], "isFeatured": true, "isBestSeller": true, "inStock": true },
+    { "id": "2", "name": "Fresh Paneer", "slug": "fresh-paneer", "category": "Paneer", "price": 349, "discountPrice": 299, "discount": 14, "image": "🧀", "rating": 4.7, "reviews": 98, "weightOptions": ["250g", "500g"], "isFeatured": true, "isBestSeller": true, "inStock": true },
+    { "id": "3", "name": "Fresh Cream", "slug": "fresh-cream", "category": "Fresh Cream", "price": 179, "discountPrice": 149, "discount": 17, "image": "🥛", "rating": 4.6, "reviews": 76, "weightOptions": ["200ml", "500ml"], "isFeatured": true, "isBestSeller": true, "inStock": true },
+    { "id": "4", "name": "Full Cream Milk", "slug": "full-cream-milk", "category": "Milk", "price": 84, "discountPrice": 74, "discount": 12, "image": "🥛", "rating": 4.9, "reviews": 256, "weightOptions": ["500ml", "1L"], "isFeatured": true, "isBestSeller": false, "inStock": true },
+    { "id": "5", "name": "Salted Butter", "slug": "salted-butter", "category": "Butter", "price": 299, "discountPrice": 249, "discount": 17, "image": "🧈", "rating": 4.5, "reviews": 62, "weightOptions": ["100g", "250g", "500g"], "isFeatured": true, "isBestSeller": false, "inStock": true },
+    { "id": "6", "name": "Natural Curd", "slug": "natural-curd", "category": "Curd", "price": 99, "discountPrice": 79, "discount": 20, "image": "🫗", "rating": 4.7, "reviews": 134, "weightOptions": ["500g", "1kg"], "isFeatured": true, "isBestSeller": false, "inStock": true },
+    { "id": "7", "name": "Mozzarella Cheese", "slug": "mozzarella-cheese", "category": "Cheese", "price": 399, "discountPrice": 349, "discount": 13, "image": "🧀", "rating": 4.6, "reviews": 45, "weightOptions": ["200g", "400g"], "isFeatured": false, "isBestSeller": false, "inStock": true },
+    { "id": "8", "name": "Strawberry Yogurt", "slug": "strawberry-yogurt", "category": "Yogurt", "price": 59, "discountPrice": 49, "discount": 17, "image": "🍶", "rating": 4.4, "reviews": 88, "weightOptions": ["100g", "200g"], "isFeatured": false, "isBestSeller": false, "inStock": true },
+    { "id": "9", "name": "Badam Flavoured Milk", "slug": "badam-flavoured-milk", "category": "Flavoured Milk", "price": 69, "discountPrice": 59, "discount": 14, "image": "🥤", "rating": 4.5, "reviews": 56, "weightOptions": ["200ml", "500ml"], "isFeatured": false, "isBestSeller": false, "inStock": true },
+    { "id": "10", "name": "Masala Buttermilk", "slug": "masala-buttermilk", "category": "Buttermilk", "price": 49, "discountPrice": 39, "discount": 20, "image": "🥤", "rating": 4.6, "reviews": 72, "weightOptions": ["200ml", "500ml"], "isFeatured": false, "isBestSeller": false, "inStock": true }
+  ],
+  "categories": ["All", "Ghee", "Paneer", "Fresh Cream", "Milk", "Butter", "Curd", "Cheese", "Yogurt", "Flavoured Milk", "Buttermilk"],
+  "testimonials": [
+    { "id": "1", "name": "Priya Sharma", "rating": 5, "text": "Best ghee I have ever tasted. The aroma is incredible and the quality is top-notch!", "location": "Mumbai" },
+    { "id": "2", "name": "Rahul Verma", "rating": 5, "text": "Fresh paneer delivered on time. So soft and delicious. My family loves it!", "location": "Delhi" },
+    { "id": "3", "name": "Anita Patel", "rating": 5, "text": "The milk tastes just like what we used to get back home in the village. Pure and fresh.", "location": "Pune" },
+    { "id": "4", "name": "Vikram Singh", "rating": 4, "text": "Great quality products. The butter is exceptionally creamy. Highly recommended!", "location": "Bangalore" }
+  ],
+  "features": [
+    { "icon": "🌿", "title": "100% Fresh", "desc": "No preservatives or additives. Freshness guaranteed." },
+    { "icon": "🚜", "title": "Farm Direct", "desc": "Straight from our farms to your home." },
+    { "icon": "🔬", "title": "Quality Tested", "desc": "Every batch is lab-tested for purity." },
+    { "icon": "🧪", "title": "Chemical Free", "desc": "No artificial hormones or chemicals." },
+    { "icon": "🚚", "title": "Fast Delivery", "desc": "Same-day delivery across all serviceable areas." },
+    { "icon": "🔒", "title": "Secure Payment", "desc": "100% encrypted and secure transactions." }
+  ]
+}

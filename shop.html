@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop - NNB Products</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div id="navbar-placeholder"></div>
+
+  <main>
+    <div class="shop-header">
+      <div class="container py-6">
+        <h1 class="text-3xl font-heading font-bold text-gray-900">Shop</h1>
+        <p class="text-gray-500 mt-1">Discover our range of fresh dairy products</p>
+      </div>
+    </div>
+
+    <div class="category-bar" id="category-bar">
+      <div class="container">
+        <div class="category-scroll" id="category-scroll"></div>
+      </div>
+    </div>
+
+    <div class="container py-6">
+      <div class="shop-layout">
+        <aside class="shop-sidebar">
+          <div class="shop-sidebar-inner">
+            <h3 class="font-semibold text-gray-900 mb-4">Categories</h3>
+            <div class="space-y-2" id="sidebar-categories"></div>
+            <hr class="my-4">
+            <h3 class="font-semibold text-gray-900 mb-4">Price Range</h3>
+            <div class="space-y-2">
+              <input type="range" id="price-range" min="0" max="2000" value="2000" class="w-full accent-green-600">
+              <div class="flex justify-between text-sm text-gray-500">
+                <span id="price-min">₹0</span>
+                <span id="price-max">₹2000</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <div class="shop-main">
+          <div class="shop-toolbar">
+            <div class="search-wrap">
+              <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" id="search-input" placeholder="Search products..." oninput="handleSearch()">
+            </div>
+            <div class="toolbar-right">
+              <button class="filter-btn" onclick="toggleMobileFilter()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="8" x2="16" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></svg>
+                Filters
+              </button>
+              <div class="sort-wrap">
+                <button class="sort-btn" onclick="toggleSort()">
+                  <span id="sort-label">Newest</span>
+                  <svg class="arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <div class="sort-dropdown" id="sort-dropdown" style="display:none"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+          <div id="empty-state" class="empty-shop" style="display:none">
+            <div class="icon">🔍</div>
+            <h3>No products found</h3>
+            <p>Try adjusting your search or filter criteria</p>
+          </div>
+          <div id="pagination" class="pagination"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Filter Drawer -->
+    <div class="mobile-filter-overlay" id="mobile-filter">
+      <div class="backdrop" onclick="toggleMobileFilter()"></div>
+      <div class="mobile-filter-drawer">
+        <div class="flex items-center justify-between mb-6">
+          <h3>Filters</h3>
+          <button onclick="toggleMobileFilter()" style="background:none;border:none;font-size:1.5rem;color:#9ca3af;cursor:pointer">&times;</button>
+        </div>
+        <h4 class="font-medium text-gray-900 mb-3">Categories</h4>
+        <div class="space-y-2 mb-6" id="mobile-categories"></div>
+        <h4 class="font-medium text-gray-900 mb-3">Price Range</h4>
+        <input type="range" id="mobile-price-range" min="0" max="2000" value="2000" class="w-full accent-green-600" oninput="syncPriceRange(this.value)">
+        <div class="flex justify-between text-sm text-gray-500 mt-2">
+          <span>₹0</span>
+          <span id="mobile-price-label">₹2000</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="assets/js/app.js"></script>
+  <script>
+    const allCategories = ['All', 'Ghee', 'Paneer', 'Fresh Cream', 'Milk', 'Butter', 'Curd', 'Cheese', 'Yogurt', 'Flavoured Milk', 'Buttermilk'];
+    const sortOptions = ['Newest', 'Price: Low to High', 'Price: High to Low', 'Popular'];
+
+    let state = {
+      category: new URLSearchParams(window.location.search).get('category') || 'All',
+      search: new URLSearchParams(window.location.search).get('search') || '',
+      priceMax: 2000,
+      sort: 'Newest',
+      page: 1,
+      sortOpen: false,
+    };
+
+    const perPage = 9;
+
+    function getFilteredProducts() {
+      let result = [...products];
+      if (state.category !== 'All') result = result.filter(p => p.category === state.category);
+      if (state.search) {
+        const q = state.search.toLowerCase();
+        result = result.filter(p => p.name.toLowerCase().includes(q));
+      }
+      result = result.filter(p => (p.discountPrice || p.price) <= state.priceMax);
+      switch (state.sort) {
+        case 'Price: Low to High': result.sort((a, b) => (a.discountPrice || a.price) - (b.discountPrice || b.price)); break;
+        case 'Price: High to Low': result.sort((a, b) => (b.discountPrice || b.price) - (a.discountPrice || a.price)); break;
+        case 'Popular': result.sort((a, b) => b.reviews - a.reviews); break;
+      }
+      return result;
+    }
+
+    function render() {
+      const filtered = getFilteredProducts();
+      const totalPages = Math.ceil(filtered.length / perPage);
+      const paginated = filtered.slice((state.page - 1) * perPage, state.page * perPage);
+
+      const grid = document.getElementById('products-grid');
+      const empty = document.getElementById('empty-state');
+      const pagination = document.getElementById('pagination');
+
+      if (paginated.length === 0) {
+        grid.innerHTML = '';
+        empty.style.display = 'block';
+        pagination.innerHTML = '';
+        return;
+      }
+      empty.style.display = 'none';
+
+      grid.innerHTML = paginated.map(p => {
+        const div = document.createElement('div');
+        div.innerHTML = productCardHTML(p);
+        return div.innerHTML;
+      }).join('');
+
+      if (totalPages <= 1) {
+        pagination.innerHTML = '';
+        return;
+      }
+
+      let pHTML = `<button onclick="changePage(${Math.max(1, state.page - 1)})" ${state.page === 1 ? 'disabled' : ''}>Prev</button>`;
+      for (let i = 1; i <= totalPages; i++) {
+        pHTML += `<button class="page-btn ${i === state.page ? 'active' : ''}" onclick="changePage(${i})">${i}</button>`;
+      }
+      pHTML += `<button onclick="changePage(${Math.min(totalPages, state.page + 1)})" ${state.page === totalPages ? 'disabled' : ''}>Next</button>`;
+      pagination.innerHTML = pHTML;
+    }
+
+    function changePage(p) { state.page = p; render(); window.scrollTo({ top: 200, behavior: 'smooth' }); }
+
+    function handleSearch() {
+      state.search = document.getElementById('search-input').value;
+      state.page = 1;
+      render();
+    }
+
+    function selectCategory(cat) {
+      state.category = cat;
+      state.page = 1;
+      updateCategoryUI();
+      render();
+    }
+
+    function updateCategoryUI() {
+      document.querySelectorAll('.category-pill').forEach(el => el.classList.toggle('active', el.dataset.cat === state.category));
+      document.querySelectorAll('#sidebar-categories label, #mobile-categories label').forEach(el => {
+        const inp = el.querySelector('input');
+        if (inp) inp.checked = inp.value === state.category;
+      });
+    }
+
+    function toggleSort() {
+      state.sortOpen = !state.sortOpen;
+      document.getElementById('sort-dropdown').style.display = state.sortOpen ? 'block' : 'none';
+      document.querySelector('.sort-btn .arrow').classList.toggle('open', state.sortOpen);
+    }
+
+    function selectSort(option) {
+      state.sort = option;
+      state.sortOpen = false;
+      state.page = 1;
+      document.getElementById('sort-label').textContent = option;
+      document.getElementById('sort-dropdown').style.display = 'none';
+      document.querySelector('.sort-btn .arrow').classList.remove('open');
+      render();
+    }
+
+    function toggleMobileFilter() {
+      document.getElementById('mobile-filter').classList.toggle('open');
+      document.getElementById('mobile-filter').style.display = 
+        document.getElementById('mobile-filter').classList.contains('open') ? 'block' : 'none';
+    }
+
+    function syncPriceRange(val) {
+      state.priceMax = parseInt(val);
+      state.page = 1;
+      document.getElementById('price-range').value = val;
+      document.getElementById('price-max').textContent = '₹' + val;
+      document.getElementById('mobile-price-range').value = val;
+      document.getElementById('mobile-price-label').textContent = '₹' + val;
+      render();
+    }
+
+    // Init categories
+    function initCategories() {
+      const scroll = document.getElementById('category-scroll');
+      const sidebar = document.getElementById('sidebar-categories');
+      const mobile = document.getElementById('mobile-categories');
+      const sortDD = document.getElementById('sort-dropdown');
+
+      allCategories.forEach(cat => {
+        const pill = document.createElement('button');
+        pill.className = 'category-pill' + (cat === state.category ? ' active' : '');
+        pill.dataset.cat = cat;
+        pill.textContent = cat;
+        pill.onclick = () => selectCategory(cat);
+        scroll.appendChild(pill);
+
+        const label = document.createElement('label');
+        label.style.cssText = 'display:flex;align-items:center;gap:0.5rem;cursor:pointer';
+        label.innerHTML = `<input type="radio" name="cat" value="${cat}" ${cat === state.category ? 'checked' : ''} onchange="selectCategory('${cat}')" style="accent-color:#2E7D32"><span class="text-sm text-gray-700">${cat}</span>`;
+        sidebar.appendChild(label);
+
+        const mLabel = label.cloneNode(true);
+        mLabel.querySelector('input').onchange = () => selectCategory(cat);
+        mobile.appendChild(mLabel);
+      });
+
+      sortOptions.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = state.sort === opt ? 'active' : '';
+        btn.textContent = opt;
+        btn.onclick = () => selectSort(opt);
+        sortDD.appendChild(btn);
+      });
+
+      if (state.search) {
+        document.getElementById('search-input').value = state.search;
+      }
+
+      document.getElementById('price-range').addEventListener('input', function() {
+        syncPriceRange(this.value);
+      });
+      document.getElementById('mobile-price-range').addEventListener('input', function() {
+        syncPriceRange(this.value);
+      });
+
+      document.addEventListener('click', function(e) {
+        if (!e.target.closest('.sort-wrap')) {
+          state.sortOpen = false;
+          document.getElementById('sort-dropdown').style.display = 'none';
+          document.querySelector('.sort-btn .arrow')?.classList.remove('open');
+        }
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initCategories();
+      render();
+    });
+  </script>
+</body>
+</html>
